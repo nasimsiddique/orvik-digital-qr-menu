@@ -8,9 +8,9 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 DB = ROOT / "restaurant.db"
-WEB = ROOT / "frontend"
+WEB = ROOT
 PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")
 app = FastAPI(title="Orvik Digital QR Menu Demo", version="1.0.0")
 app.mount("/static", StaticFiles(directory=WEB), name="static")
